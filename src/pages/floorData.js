@@ -102,9 +102,9 @@ export const UNITS = [
 ];
 // two neighbouring homes joined into one ("jodi")
 export const JODI = [
-  { id: 'j12', label: 'Units 01 & 02', sub: 'Jodi flat', plan: P('Unit 01 & 02_Jodi Flat.png'), units: ['u1', 'u2'] },
-  { id: 'j34', label: 'Units 03 & 04', sub: 'Jodi flat', plan: P('Unit 03 & 04_Jodi Flat.png'), units: ['u3', 'u4'] },
-  { id: 'j56', label: 'Units 05 & 06', sub: 'Jodi flat', plan: P('Unit 05 & 06_Jodi Flat.png'), units: ['u5', 'u6'] },
+  { id: 'j12', label: 'Units 01 & 02', sub: 'Jodi flat', plan: P('Unit 01 & 02_Jodi Flat.png'), units: ['u1', 'u2'], planFacing: 0 },
+  { id: 'j34', label: 'Units 03 & 04', sub: 'Jodi flat', plan: P('Unit 03 & 04_Jodi Flat.png'), units: ['u3', 'u4'], planFacing: 180 },
+  { id: 'j56', label: 'Units 05 & 06', sub: 'Jodi flat', plan: P('Unit 05 & 06_Jodi Flat.png'), units: ['u5', 'u6'], planFacing: 0 },
 ];
 
 export const ordinal = (n) => n + (['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) ? 0 : Math.min(n % 10, 4) % 4] || 'th');
@@ -136,6 +136,9 @@ export const UNIT_FACING = { u1: 45, u2: 135, u3: 180, u4: 180, u5: 225, u6: 315
 // pano yaw = VIEW_NORTH - bearing; VIEW_NORTH was found by matching Unit 04's view to the 20th-floor photo (yaw 77 faces bearing 180)
 export const VIEW_NORTH = 257;
 export const UNIT_VIEW_YAW = Object.fromEntries(Object.entries(UNIT_FACING).map(([id, b]) => [id, VIEW_NORTH - b]));
+export function jodiViewFacing({ units: [first, second] }) {
+  return (UNIT_FACING[first] + UNIT_FACING[second]) / 2;
+}
 export function unitViewOf(floor) {
   const homes = VIEWS.filter((v) => v.floor >= 5 && v.floor <= 30);
   return homes.reduce((a, b) => (Math.abs(b.floor - floor) < Math.abs(a.floor - floor) ? b : a));

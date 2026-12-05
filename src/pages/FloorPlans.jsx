@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import { centreOf } from '../menu/trefoilPortal.js';
 import { useTransition } from '../lib/transition.jsx';
-import { VIEW, PLANS, PLAN_FRAME, PLAN_CROP as C, UNITS, JODI, JODI_TYPICAL_PLAN, VIEWS, LIGHTS, viewOf, viewSrc, unitViewOf, UNIT_VIEW_YAW, VIEW_NORTH, currentFloorLight, floorKind, ordinal } from './floorData.js';
+import { VIEW, PLANS, PLAN_FRAME, PLAN_CROP as C, UNITS, JODI, JODI_TYPICAL_PLAN, VIEWS, LIGHTS, viewOf, viewSrc, unitViewOf, jodiViewFacing, UNIT_VIEW_YAW, VIEW_NORTH, currentFloorLight, floorKind, ordinal } from './floorData.js';
 import PanoViewer from '../components/panorama/PanoViewer.jsx';
 import { loadPanorama } from '../lib/panoramaImages.js';
 import UnitTour, { tours } from './UnitTour.jsx';
@@ -320,8 +320,8 @@ function FloorView({ floor }) {
   const q = new URLSearchParams(search), from = q.get('from'), look = q.get('look');
   const selected = JODI.find(({ id, units }) => id === look || (q.get('plan') === 'jodi' && units[0] === look))
     ?? UNITS.find(({ id }) => id === look);
-  const facingUnit = selected?.units?.[0] ?? selected?.id;
-  const targetYaw = UNIT_VIEW_YAW[facingUnit] ?? 0;
+  const jodiFacing = selected?.units ? jodiViewFacing(selected) : null;
+  const targetYaw = jodiFacing === null ? (UNIT_VIEW_YAW[selected?.id] ?? 0) : VIEW_NORTH - jodiFacing;
   const v = viewOf(floor);
   const [aim, setAim] = useState(targetYaw);
   const cone = useRef(null);
@@ -329,7 +329,7 @@ function FloorView({ floor }) {
   function lookFrom() { setAim((angle) => angle === targetYaw ? targetYaw + 0.001 : targetYaw); }
   function radar(heading, fov) {
     if (!cone.current) return;
-    cone.current.style.transform = `rotate(${VIEW_NORTH + heading}deg)`;
+    cone.current.style.transform = `rotate(${heading + (jodiFacing === null ? VIEW_NORTH : targetYaw + selected.planFacing)}deg)`;
     cone.current.style.setProperty('--fov', fov + 'deg');
   }
   const [light, setLight] = useState(currentFloorLight);

@@ -40,8 +40,8 @@ function readDraft(storageKey, defaultPointers, unitId) {
     const radar = Object.fromEntries(Object.entries(saved?.radar ?? {}).flatMap(([src, placement]) => {
       if (!placement) return [];
       // Older drafts stored percentages of the original, uncropped image.
-      const left = saved.version === 3 ? placement.left : (placement.x - 12) / .75;
-      const top = saved.version === 3 ? placement.top : (placement.y - 16) / .63;
+      const left = saved.version >= 3 ? placement.left : (placement.x - 12) / .75;
+      const top = saved.version >= 3 ? placement.top : (placement.y - 16) / .63;
       if (!Number.isFinite(left) || !Number.isFinite(top)) return [];
       const offset = Number.isFinite(placement.offset) ? normalizeBearing(placement.offset) : undefined;
       const source = currentSource(src);
@@ -50,7 +50,9 @@ function readDraft(storageKey, defaultPointers, unitId) {
         source === unit04RoomSrc('Living Room') ? [1.8374064196282234, 176.79533624237635] :
         source === unit04RoomSrc('Living Room (View 2)') ? [0, 263.51521572938285] : [];
       const oldLivingRoomOffset = previousOffsets.some((value) => Math.abs(offset - value) < 1e-10);
-      return [[source, { left, top, offset: oldLivingRoomOffset ? undefined : offset }]];
+      // Earlier Jodi drafts exported zero for every unaligned room.
+      const oldJodiOffset = unitId === 'j34' && saved.version < 4 && offset === 0;
+      return [[source, { left, top, offset: oldLivingRoomOffset || oldJodiOffset ? undefined : offset }]];
     }));
     const pointers = Object.fromEntries(Object.entries(saved?.pointers ?? {}).flatMap(([src, links]) => {
       if (!Array.isArray(links)) return [];
@@ -132,7 +134,7 @@ export default function UnitTour({ unitId = 'u4', plan, floor = 20, startOutside
   function save(next) {
     setDraft(next);
     try {
-      localStorage.setItem(storageKey, JSON.stringify({ version: 3, ...next }));
+      localStorage.setItem(storageKey, JSON.stringify({ version: 4, ...next }));
       setStorageError(false);
     } catch {
       setStorageError(true);
