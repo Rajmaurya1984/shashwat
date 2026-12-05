@@ -17,6 +17,7 @@ export default function Apartment({ rooms = project.apartment.rooms, eyebrow = p
       {/* <div className="view-copy">
         <div className="eyebrow">{eyebrow}</div>
         <h1 className="title">{room.name}</h1>
+        <h1 className="title">{room.name}</h1>
         <p className="body">Drag to look around · click a gold marker to walk to the next room.</p>
       </div> */}
       <nav className="room-bar" aria-label="Rooms">

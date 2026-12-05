@@ -82,9 +82,9 @@ export const UNIT_04_ROOMS = [
   ['Living Room (View 2)', 'Living Room (View 2)', 85, 57.142857],
   ['Living Passage', 'Living Passage', 57.733333, 32.380952],
   ['Kitchen', 'Kitchen', 57.866667, 44.126984],
-  ['Main Bedroom', 'M_Bedroom', 19.866667, 41.904762],
-  ["Kids' Bedroom", 'Kids Bedroom', 43.2, 55.714286],
-  ['Main Bathroom', 'M Toilet', 16.4, 21.428571],
+  ['Master Bedroom', 'M_Bedroom', 19.866667, 41.904762],
+  ["Kid's Bedroom", 'Kids Bedroom', 43.2, 55.714286],
+  ['Master Bathroom', 'M Toilet', 16.4, 21.428571],
   ['Bathroom', 'Toilet', 48.533333, 21.111111],
 ].map(([name, file, left, top]) => ({
   name,

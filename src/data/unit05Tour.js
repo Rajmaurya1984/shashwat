@@ -5,8 +5,8 @@ const scenes = [
   ['living-alt', 'Living Room (View 2)', 'A Wing Flat_05_Living Room_Cam_02', 89, 44],
   ['passage', 'Living Passage', 'A Wing Flat_05_Living Passage', 62, 63],
   ['kitchen', 'Kitchen', 'A Wing Flat_05_Kitchen', 50, 50],
-  ['bedroom', 'Main Bedroom', 'A Wing Flat_05_M. Bedroom', 30, 63],
-  ['main-bath', 'Main Bathroom', 'A Wing Flat_05_M. Toilet', 29, 76],
+  ['bedroom', 'Master Bedroom', 'A Wing Flat_05_M. Bedroom', 30, 63],
+  ['main-bath', 'Master Bathroom', 'A Wing Flat_05_M. Toilet', 29, 76],
   ['bath', 'Bathroom', 'A Wing Flat_05_Toilet', 50, 75],
 ];
 

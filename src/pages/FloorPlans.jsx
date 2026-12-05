@@ -152,6 +152,13 @@ function FloorPicker() {
         <div className={'fp-tag' + (tag.right ? ' r' : '') + (pin ? ' pin' : '')} style={{ left: tag.x, top: tag.y }}>
           <i />
           <div>
+            {pin && hot.floor > 0 && <div className="fp-fstep" aria-label="Change floor">
+              <button type="button" aria-label="Floor below" disabled={hot.floor <= 1}
+                onClick={() => { const t = { tower: hot.tower, floor: hot.floor - 1 }; if (floorViewOf(t.floor)) warmFloorView(floorViewOf(t.floor).floor); setHot(t); setPin(t); }}>▼</button>
+              <button type="button" aria-label="Floor above" disabled={hot.floor >= V.topFloor}
+                onClick={() => { const t = { tower: hot.tower, floor: hot.floor + 1 }; if (floorViewOf(t.floor)) warmFloorView(floorViewOf(t.floor).floor); setHot(t); setPin(t); }}>▲</button>
+              <button type="button" className="fp-fclose" aria-label="Close" onClick={() => { setPin(null); setHot(null); }}>✕</button>
+            </div>}
             <span>{hot.tower.name}</span>
             <b>{typeof name === 'number' ? <>{ordinal(name)}<small>floor</small></> : name}</b>
             {hot.floor === 0

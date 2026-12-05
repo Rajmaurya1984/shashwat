@@ -8,12 +8,12 @@ const scenes = [
   ['Mandir Passage', 'WING A_Jodi Flat_03 & 04_Living Room_Mandir_Passage', 70, 35, 180],
   ['Kitchen', 'WING A_Jodi Flat_03 & 04_Kitchen', 31, 55, 270],
   ['Study Room', 'WING A_Jodi Flat_03 & 04_Study Room', 69, 65, 288],
-  ["Kids' Bedroom", 'WING A_Jodi Flat_03 & 04_Kids Bedroom', 81, 66, 260],
-  ['Main Bedroom', 'WING A_Jodi Flat_03 & 04_M Bedroom_Cam_01', 12, 49, 338],
-  ['Main Bedroom (View 2)', 'WING A_Jodi Flat_03 & 04_M Bedroom_Cam_02', 18, 63, 306],
-  ['Main Bathroom', 'WING A_Jodi Flat_03 & 04_M.Bedroom Toilet', 7, 17, 104],
-  ['Main Bedroom 2', 'WING A_Jodi Flat_03 & 04_M.bedroom 02', 92, 49, 202],
-  ['Main Bathroom 2', 'WING A_Jodi Flat_03 & 04_M.bedroom 02 Toilet', 94, 17, 100],
+  ["Kid's Bedroom", 'WING A_Jodi Flat_03 & 04_Kids Bedroom', 81, 66, 260],
+  ['Master Bedroom', 'WING A_Jodi Flat_03 & 04_M Bedroom_Cam_01', 12, 49, 338],
+  ['Master Bedroom (View 2)', 'WING A_Jodi Flat_03 & 04_M Bedroom_Cam_02', 18, 63, 306],
+  ['Master Bathroom', 'WING A_Jodi Flat_03 & 04_M.Bedroom Toilet', 7, 17, 104],
+  ['Master Bedroom 2', 'WING A_Jodi Flat_03 & 04_M.bedroom 02', 92, 49, 202],
+  ['Master Bathroom 2', 'WING A_Jodi Flat_03 & 04_M.bedroom 02 Toilet', 94, 17, 100],
   ['Common Bathroom', 'WING A_Jodi Flat_03 & 04_Common Toilet', 74, 17, 52],
 ];
 
@@ -37,40 +37,40 @@ const roomLinks = [
   ["Living Room Passage", [
     ["Living Room", -85.21678964361696, -19.664023438538187],
     ["Kitchen", 177.79518536116188, -9.389010565822089],
-    ["Main Bedroom", 108.20503677203806, -5.328206973542861],
+    ["Master Bedroom", 108.20503677203806, -5.328206973542861],
   ]],
   ["Mandir Passage", [
     ["Study Room", 20.475610060129455, 2.086476691353703],
-    ["Main Bedroom 2", 87.59065653693509, -3.8533282110256613],
+    ["Master Bedroom 2", 87.59065653693509, -3.8533282110256613],
     ["Common Bathroom", 103.16218994268117, -4.507892346233],
     ["Living Room TV", -100.62560864169824, -30.49828225575887],
-    ["Kids' Bedroom", 78.14152899165559, -2.3533795311316577],
+    ["Kid's Bedroom", 78.14152899165559, -2.3533795311316577],
   ]],
   ["Kitchen", [
     ["Living Room Passage", -137.22076786241428, -13.091271846591773],
   ]],
-  ["Main Bedroom", [
-    ["Main Bedroom (View 2)", -106.41902439914466, -27.207282157291406],
-    ["Main Bathroom", 52.05618707058814, -7.944667696043924],
+  ["Master Bedroom", [
+    ["Master Bedroom (View 2)", -106.41902439914466, -27.207282157291406],
+    ["Master Bathroom", 52.05618707058814, -7.944667696043924],
   ]],
-  ["Main Bedroom (View 2)", [
-    ["Main Bedroom", 59.93859781971314, -14.693724907790257],
+  ["Master Bedroom (View 2)", [
+    ["Master Bedroom", 59.93859781971314, -14.693724907790257],
     ["Living Room Passage", -73.57788134869648, 3.375762354956726],
   ]],
-  ["Main Bathroom", [
-    ["Main Bedroom", -76.48318506373195, 0.8640159988189912],
+  ["Master Bathroom", [
+    ["Master Bedroom", -76.48318506373195, 0.8640159988189912],
   ]],
   ["Common Bathroom", [
     ["Mandir Passage", -128.91912872962217, 12.230808203366799],
   ]],
-  ["Main Bedroom 2", [
-    ["Main Bathroom 2", 113.78238964207677, -5.600029548951112],
+  ["Master Bedroom 2", [
+    ["Master Bathroom 2", 113.78238964207677, -5.600029548951112],
     ["Mandir Passage", -88.68303447876715, -2.3445906268877956],
   ]],
-  ["Main Bathroom 2", [
-    ["Main Bedroom 2", -112.77752005078266, 5.027087963399563],
+  ["Master Bathroom 2", [
+    ["Master Bedroom 2", -112.77752005078266, 5.027087963399563],
   ]],
-  ["Kids' Bedroom", [
+  ["Kid's Bedroom", [
     ["Mandir Passage", -102.61235721679799, 3.8120370951584355],
   ]],
 ];

@@ -984,6 +984,7 @@
   align-items: center;
   gap: 8px;
 }
+
 .fp-box figure .fp-unit-actions button {
   display: flex;
   align-items: center;
@@ -999,24 +1000,38 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
+
 .fp-box figure .fp-unit-actions button::after {
   content: '→';
   color: var(--gold-2);
   letter-spacing: 0;
   transition: transform .35s;
 }
+
 .fp-box figure .fp-unit-actions button:hover {
   border-color: var(--gold-2);
   background: var(--plum-2);
 }
-.fp-box figure .fp-unit-actions button:hover::after { transform: translateX(3px); }
+
+.fp-box figure .fp-unit-actions button:hover::after {
+  transform: translateX(3px);
+}
+
 .fp-box figure .fp-unit-actions button:focus-visible {
   outline: 2px solid var(--gold-2);
   outline-offset: 3px;
 }
+
 @media (max-width: 480px) {
-  .fp-box figure .fp-unit-actions { left: 12px; gap: 6px; }
-  .fp-box figure .fp-unit-actions button { padding-inline: 9px; letter-spacing: .13em; }
+  .fp-box figure .fp-unit-actions {
+    left: 12px;
+    gap: 6px;
+  }
+
+  .fp-box figure .fp-unit-actions button {
+    padding-inline: 9px;
+    letter-spacing: .13em;
+  }
 }
 
 .fp-look {
@@ -1027,24 +1042,200 @@
 
 /* ---------- phone: floor plan first, then the homes — header, plan, unit chips (reference order) ---------- */
 @media (max-width: 900px) {
-  .fp-plan { display: flex; flex-direction: column; padding: 96px 16px calc(24px + env(safe-area-inset-bottom)); overflow-y: auto; }
-  .fp-plan .fp-side { display: contents; }
-  .fp-plan .fp-back { order: 1; margin-bottom: 10px; }
-  .fp-plan .fp-side > .fp-eb { order: 2; }
-  .fp-plan .fp-floor { order: 3; }
-  .fp-plan .fp-kind { order: 4; }
-  .fp-plan .fp-360 { order: 5; }
-  .fp-plan .fp-sheet { order: 6; flex: none; height: auto; aspect-ratio: 1420 / 1210; width: 100%; margin: 14px 0 6px; container-type: inline-size; }
-  .fp-plan .fp-paper { width: 100cqw; }
-  .fp-plan .fp-sub { order: 7; margin-top: 12px; }
-  .fp-plan .fp-units { order: 8; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
-  .fp-plan .fp-units li:has(.jodi) { grid-column: span 3; }
-  .fp-plan .fp-units li:not(:has(.jodi)) + li:has(.jodi) { margin-top: 6px; }
-  .fp-plan .fp-units button { justify-content: center; min-height: 40px; padding: 8px 6px; border: 1px solid rgba(201, 160, 99, .3); border-radius: 6px; font-size: 12px !important; letter-spacing: .1em !important; transform: none !important; }
-  .fp-plan .fp-units button.jodi { justify-content: flex-start; padding-left: 12px; }
-  .fp-plan .fp-units button::before { display: none; }
-  .fp-plan .fp-fine { order: 9; margin-top: 14px; }
+  .fp-plan {
+    display: flex;
+    flex-direction: column;
+    padding: 96px 16px calc(24px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+  }
+
+  .fp-plan .fp-side {
+    display: contents;
+  }
+
+  .fp-plan .fp-back {
+    order: 1;
+    margin-bottom: 10px;
+  }
+
+  .fp-plan .fp-side>.fp-eb {
+    order: 2;
+  }
+
+  .fp-plan .fp-floor {
+    order: 3;
+  }
+
+  .fp-plan .fp-kind {
+    order: 4;
+  }
+
+  .fp-plan .fp-360 {
+    order: 5;
+  }
+
+  .fp-plan .fp-sheet {
+    order: 6;
+    flex: none;
+    height: auto;
+    aspect-ratio: 1420 / 1210;
+    width: 100%;
+    margin: 14px 0 6px;
+    container-type: inline-size;
+  }
+
+  .fp-plan .fp-paper {
+    width: 100cqw;
+  }
+
+  .fp-plan .fp-sub {
+    order: 7;
+    margin-top: 12px;
+  }
+
+  .fp-plan .fp-units {
+    order: 8;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .fp-plan .fp-units li:has(.jodi) {
+    grid-column: span 3;
+  }
+
+  .fp-plan .fp-units li:not(:has(.jodi))+li:has(.jodi) {
+    margin-top: 6px;
+  }
+
+  .fp-plan .fp-units button {
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 6px;
+    border: 1px solid rgba(201, 160, 99, .3);
+    border-radius: 6px;
+    font-size: 12px !important;
+    letter-spacing: .1em !important;
+    transform: none !important;
+  }
+
+  .fp-plan .fp-units button.jodi {
+    justify-content: flex-start;
+    padding-left: 12px;
+  }
+
+  .fp-plan .fp-units button::before {
+    display: none;
+  }
+
+  .fp-plan .fp-fine {
+    order: 9;
+    margin-top: 14px;
+  }
 }
+
 @media (max-width: 900px) {
-  .fp-box figure .fp-unit-actions { position: static; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .fp-box figure .fp-unit-actions {
+    position: static;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+}
+
+/* ---------- floor picker: stepper (mobile only) + phone bottom sheet ---------- */
+.fp-fstep {
+  display: none;
+}
+
+@media (max-width: 700px) {
+
+  .fp-tag,
+  .fp-tag.r {
+    left: 10px !important;
+    right: 10px;
+    top: auto !important;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    transform: none;
+    transition: none;
+  }
+
+  .fp-tag i {
+    display: none;
+  }
+
+  .fp-tag>div {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px 10px;
+    border-radius: 16px;
+  }
+
+  .fp-tag b {
+    font-size: 34px;
+  }
+
+  .fp-tag .fp-fstep {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    gap: 6px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .fp-page .fp-fstep button {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(227, 197, 143, .45);
+    border-radius: 10px;
+    color: var(--fp-gold-2);
+    font-size: 12px;
+  }
+
+  .fp-page .fp-fstep button:disabled {
+    opacity: .3;
+  }
+
+  .fp-page .fp-fstep .fp-fclose {
+    border-color: transparent;
+    color: var(--fp-cream);
+    font-size: 15px;
+  }
+
+  .fp-page .fp-choose button {
+    min-height: 46px;
+    align-items: center;
+    padding: 0;
+    font-size: 11.5px;
+  }
+
+  .fp-page .fp-choose button:last-child {
+    border-bottom: 0;
+  }
+
+  .fp-head {
+    bottom: 28px;
+  }
+
+  .fp-head h1 {
+    font-size: 40px;
+    margin: 8px 0 10px;
+  }
+
+  .fp-head p {
+    font-size: 13px;
+  }
 }

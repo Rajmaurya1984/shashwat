@@ -104,6 +104,7 @@ export default function PanoViewer({ src, startYaw = 0, startFov = 75, hotspots 
           fadeMesh.quaternion.premultiply(camera.quaternion);
         }
       }
+      if (animateScene) idleAt = performance.now() + 1200;
       ready.current?.();
       for (const alternative of alternatives) {
         if (alternative === url || preloaded.has(alternative)) continue;
@@ -158,9 +159,16 @@ export default function PanoViewer({ src, startYaw = 0, startFov = 75, hotspots 
       if (e.type === 'pointercancel') touchStart = undefined;
       touches.delete(e.pointerId);
       drag = touches.size === 1 ? touches.values().next().value : null;
-      if (!touches.size) dom.style.cursor = 'grab';
+      if (!touches.size) {
+        dom.style.cursor = 'grab';
+        idleAt = performance.now() + 3000;
+      }
     };
-    const wheel = (e) => { e.preventDefault(); zoom(fov + e.deltaY * 0.04); };
+    const wheel = (e) => {
+      e.preventDefault();
+      zoom(fov + e.deltaY * 0.04);
+      idleAt = performance.now() + 3000;
+    };
     dom.addEventListener('pointerdown', down); dom.addEventListener('pointermove', move); dom.addEventListener('pointerup', up); dom.addEventListener('pointercancel', up); dom.addEventListener('wheel', wheel, { passive: false });
 
     const pickPoint = new THREE.Vector3();
@@ -203,7 +211,7 @@ export default function PanoViewer({ src, startYaw = 0, startFov = 75, hotspots 
       }
       if (renderer.domElement.width !== Math.floor(w * renderer.getPixelRatio()) || renderer.domElement.height !== Math.floor(h * renderer.getPixelRatio())) { renderer.setSize(w, h, false); }
       camera.aspect = w / h;
-      if (!drag && !touches.size) { yaw += vy; pitch += vp; vy *= .92; vp *= .92; if (now > idleAt) yaw -= THREE.MathUtils.degToRad(options.current.autoRotate) * dt; }
+      if (!drag && !touches.size) { yaw += vy; pitch += vp; vy *= .92; vp *= .92; if (now > idleAt && !transition && !reducedMotion.matches) yaw -= THREE.MathUtils.degToRad(options.current.autoRotate) * dt; }
       pitch = THREE.MathUtils.clamp(pitch, -1.4, 1.4);
       camera.fov += (fov - camera.fov) * .12; camera.updateProjectionMatrix();
       camera.rotation.set(pitch, yaw, 0, 'YXZ');

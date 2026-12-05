@@ -79,15 +79,13 @@ export default function UnitTour({ unitId = 'u4', plan, floor = 20, startOutside
   const [arrivalYaw, setArrivalYaw] = useState(0);
   const [active, setActive] = useState(null);
   const [error, setError] = useState('');
-  const [draft, setDraft] = useState(() => readDraft(storageKey, defaultPointers, unitId));
-  const [mode, setMode] = useState('');
-  const [target, setTarget] = useState('');
-  const [alignment, setAlignment] = useState('');
-  const [showExport, setShowExport] = useState(false);
-  const [storageError, setStorageError] = useState(false);
+  const [draft] = useState(() => readDraft(storageKey, defaultPointers, unitId));
   const [outside, setOutside] = useState(startOutside);
   const [light, setLight] = useState(currentFloorLight);
   const [outReady, setOutReady] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false);
+  const roomList = useRef(null);
+  useEffect(() => { roomList.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }, [room]);
   const out = unitViewOf(floor);
   const outCone = useRef(null);
   function outRadar(heading, fov) {
@@ -111,11 +109,10 @@ export default function UnitTour({ unitId = 'u4', plan, floor = 20, startOutside
   }));
   const currentPointers = pointers[active?.src] ?? [];
   const position = active && radar[active.src];
-  const isReady = active === room && !error;
   const hotspots = active === room && !error
     ? currentPointers.flatMap(({ to, yaw, pitch }) => {
         const destination = rooms.find(({ src }) => src === to);
-        return destination ? [{ yaw, pitch, label: destination.name, onClick: mode === 'pointer' ? undefined : () => selectRoom(destination, true) }] : [];
+        return destination ? [{ yaw, pitch, label: destination.name, onClick: () => selectRoom(destination, true) }] : [];
       }) : [];
 
   function selectRoom(next, throughHotspot = false) {
@@ -126,43 +123,7 @@ export default function UnitTour({ unitId = 'u4', plan, floor = 20, startOutside
     // The return hotspot points back through the doorway. Face into the destination.
     setArrivalYaw(returnLink ? normalizeBearing(returnLink.yaw + 180) : 0);
     setError('');
-    setTarget('');
-    setAlignment('');
     setRoom(next);
-  }
-
-  function save(next) {
-    setDraft(next);
-    try {
-      localStorage.setItem(storageKey, JSON.stringify({ version: 4, ...next }));
-      setStorageError(false);
-    } catch {
-      setStorageError(true);
-    }
-  }
-
-  function savePointers(pointers) {
-    save({ ...draft, pointers: { ...draft.pointers, [room.src]: pointers } });
-  }
-
-  function placeRadar(event) {
-    if (!isReady) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    save({ ...draft, radar: { ...draft.radar, [room.src]: {
-      offset: position.offset,
-      left: (event.clientX - rect.left) / rect.width * 100,
-      top: (event.clientY - rect.top) / rect.height * 100,
-    } } });
-  }
-
-  function alignRadar() {
-    if (!isReady || alignment.trim() === '') return;
-    const heading = Number(alignment);
-    if (!Number.isFinite(heading) || heading < 0 || heading > 360) return;
-    save({ ...draft, radar: { ...draft.radar, [room.src]: {
-      left: position.left, top: position.top, offset: normalizeBearing(heading - cameraHeading.current),
-    } } });
-    setAlignment('');
   }
 
   function updateRadar(heading, fov) {
@@ -174,7 +135,7 @@ export default function UnitTour({ unitId = 'u4', plan, floor = 20, startOutside
   }
 
   return (
-    <dialog ref={dialog} className="fp-flat-tour" aria-label={label + ' flat tour'}
+    <dialog ref={dialog} className={unitId === 'j34' ? 'fp-flat-tour fp-flat-tour-jodi' : 'fp-flat-tour'} aria-label={label + ' flat tour'}
       onCancel={(event) => { event.preventDefault(); onClose(); }}
       onKeyDown={(event) => event.stopPropagation()}>
       {outside && <section className="unit-view unit-outside" aria-label={'View from ' + label + ', ' + out.label}>
@@ -198,13 +159,10 @@ export default function UnitTour({ unitId = 'u4', plan, floor = 20, startOutside
       </section>}
       <section className="unit-view" hidden={outside} aria-label={room.name + ' 360° panorama'}>
         <PanoViewer sceneMotion resetViewOnSceneChange={unitId === 'j34'} startYaw={arrivalYaw}
-          startFov={95} src={room.src} preload={panoramas} autoRotate={0}
+          startFov={95} src={room.src} preload={panoramas} autoRotate={3}
           hotspots={hotspots} onView={updateRadar}
           onReady={() => setActive(room)}
-          onError={() => setError(room.name + ' could not be loaded.')}
-          onPlace={isReady && mode === 'pointer' && target
-            ? ({ yaw, pitch }) => savePointers([...currentPointers, { to: target, yaw, pitch }])
-            : undefined} />
+          onError={() => setError(room.name + ' could not be loaded.')} />
       </section>
       <div className="unit-controls" hidden={outside}>
         <button className="unit-back" type="button" aria-label="Back to floor plan" onClick={onClose}>
@@ -212,7 +170,7 @@ export default function UnitTour({ unitId = 'u4', plan, floor = 20, startOutside
           Back
         </button>
         <nav className="unit-room-menu" aria-label="Explore rooms">
-          <ul className="unit-room-list">
+          <ul className="unit-room-list" ref={roomList}>
             {rooms.map((item) => (
               <li key={item.src}>
                 <button type="button" aria-pressed={item === room} onClick={() => selectRoom(item)}>
@@ -223,8 +181,12 @@ export default function UnitTour({ unitId = 'u4', plan, floor = 20, startOutside
           </ul>
         </nav>
       </div>
-      <aside hidden={outside} className="unit-map-panel unit-room-map" aria-label={label + ' room map'}>
-        <div className="unit-map" style={{ aspectRatio: mapWidth / mapHeight }}>
+      <aside hidden={outside} className={'unit-map-panel unit-room-map' + (mapOpen ? ' open' : '')} aria-label={label + ' room map'}>
+        <button type="button" className="unit-map-toggle" aria-expanded={mapOpen} onClick={() => setMapOpen((v) => !v)}>
+          {mapOpen ? 'Close map' : 'Map'}
+        </button>
+        <div className="unit-map" style={{ aspectRatio: mapWidth / mapHeight }}
+          onClick={() => { if (!mapOpen && matchMedia('(max-width: 700px)').matches) setMapOpen(true); }}>
           <svg className="unit-map-drawing" viewBox={viewBox.join(' ')} role="img" aria-label={label + ' floor plan'}>
             <image href={plan} width="1000" height="707" />
           </svg>
@@ -240,44 +202,8 @@ export default function UnitTour({ unitId = 'u4', plan, floor = 20, startOutside
               <span className="unit-pin-label" aria-hidden="true">{item.name}</span>
             </button>;
           })}
-          {mode === 'radar' && <div className="unit-map-placement" onClick={placeRadar} aria-hidden="true" />}
         </div>
       </aside>
-      <div className="unit-editor" hidden={outside}>
-        <button type="button" aria-expanded={!!mode} onClick={() => {
-          setMode(mode ? '' : 'pointer');
-          setShowExport(false);
-        }}>{mode ? 'Done editing' : 'Edit pointers & radar'}</button>
-        {mode && <div className="unit-editor-panel">
-          <div className="unit-editor-actions">
-            <button type="button" aria-pressed={mode === 'pointer'} onClick={() => setMode('pointer')}>Room pointers</button>
-            <button type="button" aria-pressed={mode === 'radar'} onClick={() => setMode('radar')}>Map radar</button>
-          </div>
-          {mode === 'pointer' ? <>
-            <label>Destination room
-              <select value={target} onChange={(event) => setTarget(event.target.value)}>
-                <option value="">Choose a room</option>
-                {rooms.filter((item) => item !== room).map((item) =>
-                  <option key={item.src} value={item.src}>{item.name}</option>)}
-              </select>
-            </label>
-            <p>Drag to face the doorway, then double-click or tap to place a pointer.</p>
-            <button type="button" disabled={!isReady || !currentPointers.length}
-              onClick={() => savePointers(currentPointers.slice(0, -1))}>Undo last pointer</button>
-          </> : <>
-            <p>Click or tap the floor plan to position the radar for this room.</p>
-            <label>Map heading (0° up, 90° right)
-              <input type="number" min="0" max="360" value={alignment}
-                onChange={(event) => setAlignment(event.target.value)} />
-            </label>
-            <button type="button" disabled={!isReady || alignment.trim() === ''} onClick={alignRadar}>Align current view</button>
-          </>}
-          <button type="button" aria-expanded={showExport} onClick={() => setShowExport(!showExport)}>Export placement data</button>
-          {showExport && <textarea aria-label="Placement data" readOnly
-            value={JSON.stringify({ pointers, radar }, null, 2)} onFocus={(event) => event.target.select()} />}
-          {storageError && <p role="status">Browser storage is unavailable. Export your placements before closing.</p>}
-        </div>}
-      </div>
       {!active && !error && <p className="unit-status" role="status">Loading room…</p>}
       {error && <p className="unit-status" role="alert">{error}</p>}
     </dialog>
