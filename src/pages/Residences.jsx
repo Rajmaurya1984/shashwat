@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { JODI, UNITS } from './floorData.js';
-import { jodi34Rooms } from '../data/jodi34Tour.js';
-import UnitTour from './UnitTour.jsx';
+import UnitTour, { tours } from './UnitTour.jsx';
 import Img from '../components/ui/Img.jsx';
 
 const A = (p) => '/assets/residences/' + p;
@@ -9,7 +8,7 @@ const A = (p) => '/assets/residences/' + p;
 const HOMES = [
   { unitId: 'u5', name: '1 BHK Residence', img: A('bedroom.jpg') },
   { unitId: 'u4', name: '2 BHK Residence', img: A('living.jpg') },
-  { unitId: 'j34', name: 'Units 03 & 04 Jodi Flat', img: jodi34Rooms[0].src },
+  ...['j34', 'j56'].map((unitId) => ({ unitId, name: tours[unitId].label, img: tours[unitId].rooms[0].src })),
 ];
 const TOURED_HOMES = [...UNITS, ...JODI];
 const TOUR_FLOOR = 20;
@@ -27,7 +26,7 @@ export default function Residences() {
 
         <div className="homes-grid">
           {HOMES.map((h, k) => (
-            <article key={h.unitId} className={'home-card rise d' + (k + 2)}>
+            <article key={h.unitId} className={'home-card rise d' + Math.min(k + 2, 4)}>
               <button className="home-pic" onClick={() => setTour(h.unitId)} aria-label={'Start ' + h.name + ' tour'}>
                 <Img src={h.img} alt={h.name} />
               </button>
