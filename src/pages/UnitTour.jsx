@@ -4,13 +4,14 @@ import { UNIT_04_MAP_VIEWBOX, UNIT_04_ROOMS, unit04RoomSrc, LIGHTS, UNIT_VIEW_YA
 import { normalizeBearing, unit04Pointers, unit04Radar } from '../data/unit04Tour.js';
 import { unit05MapViewBox, unit05Rooms, unit05Pointers, unit05Radar } from '../data/unit05Tour.js';
 import { jodi34MapViewBox, jodi34Rooms, jodi34Pointers, jodi34Radar } from '../data/jodi34Tour.js';
+import { jodi56MapViewBox, jodi56Rooms, jodi56Radar } from '../data/jodi56Tour.js';
 import './unit04-tour.css';
 
 export const tours = {
   u4: { label: 'Unit 04', rooms: UNIT_04_ROOMS, viewBox: UNIT_04_MAP_VIEWBOX, pointers: unit04Pointers, radar: unit04Radar },
   u5: { label: 'Unit 05', rooms: unit05Rooms, viewBox: unit05MapViewBox, pointers: unit05Pointers, radar: unit05Radar },
   j34: { label: 'Units 03 & 04 Jodi Flat', rooms: jodi34Rooms, viewBox: jodi34MapViewBox, pointers: jodi34Pointers, radar: jodi34Radar },
-
+  j56: { label: 'Units 05 & 06 Jodi Flat', rooms: jodi56Rooms, viewBox: jodi56MapViewBox, pointers: {}, radar: jodi56Radar },
 };
 for (const tour of Object.values(tours)) {
   tour.panoramas = tour.rooms.map(({ src }) => src);
@@ -71,7 +72,10 @@ function readDraft(storageKey, defaultPointers, unitId) {
 export default function UnitTour({ unitId = 'u4', plan, floor = 20, startOutside = false, onClose }) {
   const { label, rooms, viewBox, panoramas, pointers: defaultPointers, radar: defaultRadar } = tours[unitId];
   const [, , mapWidth, mapHeight] = viewBox;
-  const storageKey = unitId === 'j34' ? 'shashwat-jodi-34-tour' : 'shashwat-unit-' + unitId.slice(1).padStart(2, '0') + '-tour';
+  const isJodi = unitId.startsWith('j');
+  const storageKey = isJodi
+    ? 'shashwat-jodi-' + unitId.slice(1) + '-tour'
+    : 'shashwat-unit-' + unitId.slice(1).padStart(2, '0') + '-tour';
   const dialog = useRef(null);
   const cone = useRef(null);
   const cameraHeading = useRef(0);
@@ -135,7 +139,7 @@ export default function UnitTour({ unitId = 'u4', plan, floor = 20, startOutside
   }
 
   return (
-    <dialog ref={dialog} className={unitId === 'j34' ? 'fp-flat-tour fp-flat-tour-jodi' : 'fp-flat-tour'} aria-label={label + ' flat tour'}
+    <dialog ref={dialog} className={isJodi ? 'fp-flat-tour fp-flat-tour-jodi' : 'fp-flat-tour'} aria-label={label + ' flat tour'}
       onCancel={(event) => { event.preventDefault(); onClose(); }}
       onKeyDown={(event) => event.stopPropagation()}>
       {outside && <section className="unit-view unit-outside" aria-label={'View from ' + label + ', ' + out.label}>
@@ -158,7 +162,7 @@ export default function UnitTour({ unitId = 'u4', plan, floor = 20, startOutside
         </div>
       </section>}
       <section className="unit-view" hidden={outside} aria-label={room.name + ' 360° panorama'}>
-        <PanoViewer sceneMotion resetViewOnSceneChange={unitId === 'j34'} startYaw={arrivalYaw}
+        <PanoViewer sceneMotion resetViewOnSceneChange={isJodi} startYaw={arrivalYaw}
           startFov={95} src={room.src} preload={panoramas} autoRotate={3}
           hotspots={hotspots} onView={updateRadar}
           onReady={() => setActive(room)}

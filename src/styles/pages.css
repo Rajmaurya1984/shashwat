@@ -1,4 +1,4 @@
-﻿/* ---------- shared bits ---------- */
+/* ---------- shared bits ---------- */
 .todo {
   color: #e08a7a !important;
   font-style: italic;
@@ -654,7 +654,7 @@
 .homes-orn::before, .homes-orn::after { content: ''; width: 56px; height: 1px; background: var(--gold); opacity: .6; }
 .homes-title { font-size: clamp(38px, 4vw, 56px); margin-top: 16px; }
 .homes-tag { font-size: 28px; margin-top: 2px; }
-.homes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 48px); margin-top: 56px; }
+.homes-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 4vw, 48px); margin-top: 56px; }
 .home-card { padding: 14px 14px 30px; border: 1px solid var(--line); transition: border-color .4s; }
 .home-card:hover { border-color: var(--gold); }
 .home-card .cta { border-radius: 0; height: 44px; padding: 0 30px; }
