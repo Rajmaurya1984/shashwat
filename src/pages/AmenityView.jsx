@@ -83,9 +83,9 @@ function AmenityScene({ amenity }) {
         </nav>
       </div>
       {amenity.pano && <aside className="pano-authoring" aria-label="Amenity pointer placement">
-        <button type="button" aria-expanded={placing} onClick={() => setPlacing(!placing)}>
+        {/* <button type="button" aria-expanded={placing} onClick={() => setPlacing(!placing)}>
           {placing ? 'Done placing' : 'Place amenity pointers'}
-        </button>
+        </button> */}
         {placing && <>
           <label>Destination
             <select value={target} onChange={(event) => setTarget(event.target.value)}>

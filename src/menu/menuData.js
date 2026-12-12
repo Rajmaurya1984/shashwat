@@ -2,7 +2,6 @@ import { project } from '../data/project.js';
 
 /**
  * Menu page content. Edit here; MenuPage.jsx reads only this file.
- *
  * rects: the part of the tower whose windows switch on for each section, in PIXELS ON THE TOWER IMAGE
  *        ([x0, x1, y0, y1], image is tower.width × tower.height). Several rects = several lit areas.
  */
@@ -30,7 +29,7 @@ export const menuData = {
   caption: { where: 'Explore', line: 'Point at a section to switch on its lights.' },
 
   sections: [
-    { id: 'legacy',    path: '/legacy',     label: 'The Legacy',     where: 'Life at height',           line: 'Luxury is not what you own. It is how you live.',      preview: '/assets/legacy/1.jpg',      rects: [[...TA, 330, 560], [...TB, 325, 560]] },
+    // { id: 'legacy',    path: '/legacy',     label: 'The Legacy',     where: 'Life at height',           line: 'Luxury is not what you own. It is how you live.',      preview: '/assets/legacy/1.jpg',      rects: [[...TA, 330, 560], [...TB, 325, 560]] },
     { id: 'location', path: '/location',    label: 'Location',       where: 'Street level · Mira Road', line: 'Kashigaon Metro 0.5 km. DMart 1.3 km. Station 2.8 km.', preview: A('metro.jpg'),     rects: [[0, 1067, 1200, 1333]] },
     // { id: 'address',  path: '/address',     label: 'The Address',    where: 'Tower A · Tower B',        line: 'Homes that stand tall. Families that stand together.', preview: A('towers.jpg'),     rects: [[...TA, 205, 1075], [...TB, 198, 1075]] },
     { id: 'lobby',    path: '/lobby/360',       label: 'Entrance Lobby',              line: 'Arrive, and feel the day fall away.',                  preview: '/assets/lobby/lobby.jpg', rects: [[...PODIUM, 1112, 1198]] },
