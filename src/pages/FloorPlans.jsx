@@ -170,7 +170,6 @@ function FloorPicker() {
                     <button type="button" onClick={(e) => go(`/floor-plans/view-${floorView.floor}`, centreOf(e.currentTarget))}>360° view <span>→</span></button>
                     {kind && <button type="button" onClick={(e) => go(`/floor-plans/${hot.tower.id}-${hot.floor}`, centreOf(e.currentTarget))}>{PLANS[kind].label} <span>→</span></button>}
                     {kind === 'typical' && <button type="button" onClick={(e) => go(`/floor-plans/${hot.tower.id}-${hot.floor}?plan=jodi`, centreOf(e.currentTarget))}>{JODI_TYPICAL_PLAN.label} <span>→</span></button>}
-                    {hasHomes && <button type="button" onClick={() => setTourFloor(hot.floor)}>Apt Tour (Unit 04) <span>{'\u2192'}</span></button>}
                   </nav>
                 : <em>{(kind ? PLANS[kind].label : floorView.sub) + ' · 360° view' + (hasHomes ? ' · Apt Tour' : '')}<br />click to choose</em>)
               : <em>{kind ? PLANS[kind].label + ' · click to open' : 'Podium level'}</em>}
