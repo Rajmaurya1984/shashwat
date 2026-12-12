@@ -188,7 +188,7 @@ export default function UnitTour({ unitId = 'u4', plan, floor = 20, startOutside
           onReady={() => setActive(room)}
           onError={() => setError(room.name + ' could not be loaded.')} />
       </section>
-      {unitId === 'j56' && !outside && <aside className="pano-authoring" aria-label="Room pointers"
+      {/* {unitId === 'j56' && !outside && <aside className="pano-authoring" aria-label="Room pointers"
         style={{ zIndex: 12, top: '5%', maxHeight: '70%', overflow: 'auto' }}>
         <button type="button" aria-expanded={placing} onClick={() => { setPlacing(!placing); setTarget(''); }}>
           {placing ? 'Done placing' : 'Place pointers'}
@@ -213,7 +213,7 @@ export default function UnitTour({ unitId = 'u4', plan, floor = 20, startOutside
           {showExport && <textarea readOnly aria-label="All room pointers" onFocus={event => event.target.select()}
             value={JSON.stringify(pointers, null, 2)} />}
         </>}
-      </aside>}
+      </aside>} */}
       <div className="unit-controls" hidden={outside}>
         <button className="unit-back" type="button" aria-label="Back to floor plan" onClick={onClose}>
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" /></svg>
