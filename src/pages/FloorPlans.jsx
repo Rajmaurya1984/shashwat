@@ -335,7 +335,8 @@ function FloorView({ floor }) {
   function lookFrom() { setAim((angle) => angle === targetYaw ? targetYaw + 0.001 : targetYaw); }
   function radar(heading, fov) {
     if (!cone.current) return;
-    cone.current.style.transform = `rotate(${heading + (jodiFacing === null ? VIEW_NORTH : targetYaw + selected.planFacing)}deg)`;
+    const offset = selected.planFacing == null ? VIEW_NORTH : targetYaw + selected.planFacing;
+    cone.current.style.transform = `rotate(${heading + offset}deg)`;
     cone.current.style.setProperty('--fov', fov + 'deg');
   }
   const [light, setLight] = useState(currentFloorLight);

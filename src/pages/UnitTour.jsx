@@ -28,7 +28,8 @@ function readDraft(storageKey, defaultPointers, unitId) {
   const currentSource = (src) => {
     if (typeof src !== 'string') return src;
     if (unitId === 'j34') {
-      return src.replace('/residences/joldiFlat/Jodi%20Flat_3%20&%204_Living%20Room',
+      return src.replace('Jodi%20Fla_03', 'Jodi%20Flat_03')
+        .replace('/residences/joldiFlat/Jodi%20Flat_3%20&%204_Living%20Room',
         '/residences/joldiFlat/WING%20A_Jodi%20Flat_03%20&%2004_Living%20Room');
     }
     return unitId === 'u4'
@@ -59,6 +60,14 @@ function readDraft(storageKey, defaultPointers, unitId) {
       if (!Array.isArray(links)) return [];
       const validLinks = links.filter((link) => link && Number.isFinite(link.yaw) && Number.isFinite(link.pitch))
         .map((link) => ({ ...link, to: currentSource(link.to) }));
+      // Correct the original passage destination in saved Jodi 03 & 04 drafts too.
+      if (unitId === 'j34' && currentSource(src).endsWith('_Living%20Room_Passage.jpg')) {
+        for (const link of validLinks) {
+          if (!link.to.endsWith('_M%20Bedroom_Cam_01.jpg')) continue;
+          const corrected = defaultPointers[currentSource(src)]?.find(item => item.yaw === link.yaw && item.pitch === link.pitch);
+          if (corrected) link.to = corrected.to;
+        }
+      }
       if (saved.version >= 2) return [[currentSource(src), validLinks]];
       const missingLinks = (defaultPointers[currentSource(src)] ?? []).filter(({ to }) => !validLinks.some((link) => link.to === to));
       return [[currentSource(src), [...validLinks, ...missingLinks]]];
@@ -188,7 +197,7 @@ export default function UnitTour({ unitId = 'u4', plan, floor = 20, startOutside
           onReady={() => setActive(room)}
           onError={() => setError(room.name + ' could not be loaded.')} />
       </section>
-      {/* {unitId === 'j56' && !outside && <aside className="pano-authoring" aria-label="Room pointers"
+      {(unitId === 'u5' || unitId === 'j34') && !outside && <aside className="pano-authoring" aria-label="Room pointers"
         style={{ zIndex: 12, top: '5%', maxHeight: '70%', overflow: 'auto' }}>
         <button type="button" aria-expanded={placing} onClick={() => { setPlacing(!placing); setTarget(''); }}>
           {placing ? 'Done placing' : 'Place pointers'}
@@ -213,7 +222,7 @@ export default function UnitTour({ unitId = 'u4', plan, floor = 20, startOutside
           {showExport && <textarea readOnly aria-label="All room pointers" onFocus={event => event.target.select()}
             value={JSON.stringify(pointers, null, 2)} />}
         </>}
-      </aside>} */}
+      </aside>}
       <div className="unit-controls" hidden={outside}>
         <button className="unit-back" type="button" aria-label="Back to floor plan" onClick={onClose}>
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" /></svg>

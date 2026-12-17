@@ -5,7 +5,9 @@ import { project } from '../data/project.js';
 import './amenities.css';
 
 const PODIUM = project.amenities.items.find((item) => item.id === 'edeck').image;
-const EDECK = project.amenities.items.filter((item) => item.id !== 'edeck');
+const EDECK = project.amenities.items
+  .filter((item) => item.id !== 'edeck' && !item.parent)
+  .map((item) => ({ ...item, name: item.menuName ?? item.name }));
 
 export default function Amenities() {
   const { go } = useTransition();

@@ -6,6 +6,7 @@ import { centreOf } from '../menu/trefoilPortal.js';
 import { useTransition } from '../lib/transition.jsx';
 import Img from '../components/ui/Img.jsx';
 import PanoViewer from '../components/panorama/PanoViewer.jsx';
+import './amenities.css';
 
 const STORAGE_KEY = 'shashwat-amenity-pointer-drafts';
 const items = project.amenities.items;
@@ -22,6 +23,7 @@ function readPointers() {
 export default function AmenityView() {
   const { id } = useParams();
   if (id === 'lobby') return <Navigate to="/lobby/360" replace />;
+  if (id === 'gym-3') return <Navigate to="/amenities/gym" replace />;
   const amenity = items.find((item) => item.id === id) ?? items[0];
   return <AmenityScene amenity={amenity} />;
 }
@@ -71,7 +73,7 @@ function AmenityScene({ amenity }) {
         </Link>
         <nav aria-label="E-Deck amenities">
           <ul>
-            {scenes.map((scene) => (
+            {items.map((scene) => (
               <li key={scene.id}>
                 <Link to={'/amenities/' + scene.id}
                   aria-current={scene.id === amenity.id ? 'page' : undefined}>
@@ -83,9 +85,9 @@ function AmenityScene({ amenity }) {
         </nav>
       </div>
       {amenity.pano && <aside className="pano-authoring" aria-label="Amenity pointer placement">
-        {/* <button type="button" aria-expanded={placing} onClick={() => setPlacing(!placing)}>
+        <button type="button" aria-expanded={placing} onClick={() => setPlacing(!placing)}>
           {placing ? 'Done placing' : 'Place amenity pointers'}
-        </button> */}
+        </button>
         {placing && <>
           <label>Destination
             <select value={target} onChange={(event) => setTarget(event.target.value)}>
