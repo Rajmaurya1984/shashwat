@@ -92,24 +92,7 @@ export default function UnitTour({ unitId = 'u4', plan, floor = 20, startOutside
   const [arrivalYaw, setArrivalYaw] = useState(rooms[0].startYaw ?? 0);
   const [active, setActive] = useState(null);
   const [error, setError] = useState('');
-  const [draft, setDraft] = useState(() => readDraft(storageKey, defaultPointers, unitId));
-  const [placing, setPlacing] = useState(false);
-  const [target, setTarget] = useState('');
-  const [storageError, setStorageError] = useState(false);
-  const [showExport, setShowExport] = useState(false);
-
-  function savePointers(links) {
-    const next = { ...draft, version: 4, pointers: { ...draft.pointers, [room.src]: links } };
-    setDraft(next);
-    setTarget('');
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(next));
-      setStorageError(false);
-    } catch {
-      setStorageError(true);
-    }
-  }
-
+  const [draft] = useState(() => readDraft(storageKey, defaultPointers, unitId));
   const [outside, setOutside] = useState(startOutside);
   const [light, setLight] = useState(currentFloorLight);
   const [outReady, setOutReady] = useState(false);
@@ -153,7 +136,6 @@ export default function UnitTour({ unitId = 'u4', plan, floor = 20, startOutside
     // The return hotspot points back through the doorway. Face into the destination.
     setArrivalYaw(returnLink ? normalizeBearing(returnLink.yaw + 180) : (next.startYaw ?? 0));
     setError('');
-    setTarget('');
     setRoom(next);
   }
 
@@ -190,39 +172,11 @@ export default function UnitTour({ unitId = 'u4', plan, floor = 20, startOutside
       </section>}
       <section className="unit-view" hidden={outside} aria-label={room.name + ' 360° panorama'}>
         <PanoViewer sceneMotion resetViewOnSceneChange={isJodi} startYaw={arrivalYaw}
-          startFov={95} src={room.src} preload={panoramas} autoRotate={placing ? 0 : 3}
-          hotspots={placing && target ? [] : hotspots} onView={updateRadar}
-          onPlace={placing && target && active === room && !error ? position =>
-            savePointers([...currentPointers.filter(link => link.to !== target), { to: target, ...position }]) : undefined}
+          startFov={95} src={room.src} preload={panoramas} autoRotate={3}
+          hotspots={hotspots} onView={updateRadar}
           onReady={() => setActive(room)}
           onError={() => setError(room.name + ' could not be loaded.')} />
       </section>
-      {(unitId === 'u5' || unitId === 'j34') && !outside && <aside className="pano-authoring" aria-label="Room pointers"
-        style={{ zIndex: 12, top: '5%', maxHeight: '70%', overflow: 'auto' }}>
-        <button type="button" aria-expanded={placing} onClick={() => { setPlacing(!placing); setTarget(''); }}>
-          {placing ? 'Done placing' : 'Place pointers'}
-        </button>
-        {placing && <>
-          <p>{room.name} · {currentPointers.length} pointers</p>
-          <label>Destination
-            <select value={target} onChange={event => setTarget(event.target.value)}>
-              <option value="">Choose a room</option>
-              {rooms.filter(item => item !== room).map(item => (
-                <option key={item.src} value={item.src}>{item.name}
-                  {currentPointers.some(link => link.to === item.src) ? ' (placed)' : ''}
-                </option>
-              ))}
-            </select>
-          </label>
-          <p>Double-click or tap to place or move the pointer. Use the room menu to switch scenes.</p>
-          {storageError && <p role="alert">Local save failed. Export before leaving.</p>}
-          <button type="button" disabled={!currentPointers.some(link => link.to === target)}
-            onClick={() => savePointers(currentPointers.filter(link => link.to !== target))}>Remove</button>
-          <button type="button" aria-expanded={showExport} onClick={() => setShowExport(!showExport)}>Export pointers</button>
-          {showExport && <textarea readOnly aria-label="All room pointers" onFocus={event => event.target.select()}
-            value={JSON.stringify(pointers, null, 2)} />}
-        </>}
-      </aside>}
       <div className="unit-controls" hidden={outside}>
         <button className="unit-back" type="button" aria-label="Back to floor plan" onClick={onClose}>
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" /></svg>

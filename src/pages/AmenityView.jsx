@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { amenityHotspots } from '../data/amenityHotspots.js';
 import { project } from '../data/project.js';
@@ -30,40 +30,20 @@ export default function AmenityView() {
 
 function AmenityScene({ amenity }) {
   const { go } = useTransition();
-  const [pointers, setPointers] = useState(readPointers);
-  const [placing, setPlacing] = useState(false);
-  const [target, setTarget] = useState('');
-  const [showExport, setShowExport] = useState(false);
-  const [storageError, setStorageError] = useState(false);
-  useEffect(() => {
-    setTarget('');
-    setPlacing(false);
-    setShowExport(false);
-  }, [amenity.id]);
+  const [pointers] = useState(readPointers);
   const scenePointers = (pointers[amenity.id] ?? []).filter(({ to }) => scenes.some((scene) => scene.id === to));
   const hotspots = scenePointers.map(({ to, yaw, pitch }) => ({
     label: scenes.find((scene) => scene.id === to).name,
     yaw,
     pitch,
-    onClick: placing ? undefined : (event) => go('/amenities/' + to, centreOf(event.currentTarget)),
+    onClick: (event) => go('/amenities/' + to, centreOf(event.currentTarget)),
   }));
-
-  function saveScene(next) {
-    const updated = { ...pointers, [amenity.id]: next };
-    setPointers(updated);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-      setStorageError(false);
-    } catch {
-      setStorageError(true);
-    }
-  }
 
   return (
     <div className="page" aria-label={amenity.name} style={{ background: '#12040a' }}>
       {amenity.pano
         ? <PanoViewer sceneMotion startFov={95} src={amenity.pano} fallback={amenity.image ?? amenity.pano} hotspots={hotspots}
-            autoRotate={0} onPlace={placing && target ? (position) => saveScene([...scenePointers, { to: target, ...position }]) : undefined} />
+            autoRotate={0} />
         : <div className="pan-still"><Img src={amenity.image} alt={amenity.name} /></div>}
       <div className="view-shade" />
       <div className="amenity-tour-menu">
@@ -84,29 +64,6 @@ function AmenityScene({ amenity }) {
           </ul>
         </nav>
       </div>
-      {amenity.pano && <aside className="pano-authoring" aria-label="Amenity pointer placement">
-        <button type="button" aria-expanded={placing} onClick={() => setPlacing(!placing)}>
-          {placing ? 'Done placing' : 'Place amenity pointers'}
-        </button>
-        {placing && <>
-          <label>Destination
-            <select value={target} onChange={(event) => setTarget(event.target.value)}>
-              <option value="">Choose an amenity</option>
-              {scenes.filter((scene) => scene.id !== amenity.id).map((scene) => (
-                <option key={scene.id} value={scene.id}>{scene.name}</option>
-              ))}
-            </select>
-          </label>
-          <p>Drag to look around, then double-click where the pointer should appear.</p>
-          <p role="status">{storageError ? 'Browser storage is unavailable. Export your pointers before leaving.' : scenePointers.length + ' saved in this scene'}</p>
-          <div>
-            <button type="button" disabled={!scenePointers.length} onClick={() => saveScene(scenePointers.slice(0, -1))}>Undo last</button>
-            <button type="button" aria-expanded={showExport} onClick={() => setShowExport(!showExport)}>Export pointers</button>
-          </div>
-          {showExport && <textarea aria-label="Exported amenity pointers" readOnly
-            value={JSON.stringify(pointers, null, 2)} onFocus={(event) => event.target.select()} />}
-        </>}
-      </aside>}
     </div>
   );
 }
