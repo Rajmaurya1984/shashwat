@@ -6,7 +6,7 @@ export function normalizeBearing(degrees) {
 
 const roomLinks = {
   'Living Room': [
-    ['Living Passage', 11.705120740270667, -11.36847242267912],
+    ['Living Passage', 7.2, -5],
     ['Living Room (View 2)', 86.79533624237635, -20.11084058180026],
   ],
   'Living Room (View 2)': [
@@ -21,7 +21,7 @@ const roomLinks = {
     ['Kitchen', 166.4505308548763, -15.970672939588752],
   ],
   'Kids Bedroom': [
-    ['Living Passage', -0.8811600077708592, -5.286303883580609],
+    ['Living Passage', -97, -5],
   ],
   M_Bedroom: [
     ['Living Passage', -90.76717103759971, -5.6839830121469035],
@@ -51,7 +51,7 @@ const offsets = {
   [unit04RoomSrc('Living Passage')]: 26.268648259585916,
   [unit04RoomSrc('Kitchen')]: 265.084089883547,
   [unit04RoomSrc('M_Bedroom')]: 350.73758122029835,
-  [unit04RoomSrc('Kids Bedroom')]: 45.48310541583629,
+  [unit04RoomSrc('Kids Bedroom')]: 270,
   [unit04RoomSrc('M Toilet')]: 72.1007344487009,
   [unit04RoomSrc('Toilet')]: 43.66467957903683,
 };

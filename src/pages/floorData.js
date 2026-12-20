@@ -94,10 +94,10 @@ export const UNIT_04_ROOMS = [
 
 export const UNITS = [
   { id: 'u1', label: 'Unit 01', plan: P('Unit 01.png') },
-  { id: 'u2', label: 'Unit 02', plan: P('Unit 02.png') },
+  { id: 'u2', label: 'Unit 02', plan: P('Unit 02.png'), planFacing: 0, lookOrigin: { left: '29%', top: '43%' } },
   { id: 'u3', label: 'Unit 03', plan: P('Unit 03.png') },
   { id: 'u4', label: 'Unit 04', plan: P('Unit 04.png') },
-  { id: 'u5', label: 'Unit 05', plan: P('Unit 05.png'), planFacing: 180 },
+  { id: 'u5', label: 'Unit 05', plan: P('Unit 05.png'), planFacing: 0, lookOrigin: { left: '67%', top: '43%' } },
   { id: 'u6', label: 'Unit 06', plan: P('Unit 06.png') },
 ];
 // two neighbouring homes joined into one ("jodi")

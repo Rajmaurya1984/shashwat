@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import PanoViewer from '../components/panorama/PanoViewer.jsx';
-import { UNIT_04_MAP_VIEWBOX, UNIT_04_ROOMS, unit04RoomSrc, LIGHTS, UNIT_VIEW_YAW, UNIT_FACING, currentFloorLight, ordinal, unitViewOf, viewSrc } from './floorData.js';
+import { UNIT_04_MAP_VIEWBOX, UNIT_04_ROOMS, unit04RoomSrc, LIGHTS, UNIT_VIEW_YAW, UNITS, UNIT_FACING, currentFloorLight, ordinal, unitViewOf, viewSrc } from './floorData.js';
 import { normalizeBearing, unit04Pointers, unit04Radar } from '../data/unit04Tour.js';
 import { unit05MapViewBox, unit05Rooms, unit05Pointers, unit05Radar } from '../data/unit05Tour.js';
 import { jodi34MapViewBox, jodi34Rooms, jodi34Pointers, jodi34Radar } from '../data/jodi34Tour.js';
@@ -48,18 +48,28 @@ function readDraft(storageKey, defaultPointers, unitId) {
       const offset = Number.isFinite(placement.offset) ? normalizeBearing(placement.offset) : undefined;
       const source = currentSource(src);
       // Older exports could save the previous default as a room's offset.
-      const previousOffsets = unitId !== 'u4' ? [] :
+      const previousOffsets = unitId === 'u5' && source === unit05Rooms.find(room => room.id === 'passage').src ? [264.593307979977] :
+        unitId !== 'u4' ? [] :
+        source === unit04RoomSrc('Kids Bedroom') ? [45.48310541583629] :
         source === unit04RoomSrc('Living Room') ? [1.8374064196282234, 176.79533624237635] :
         source === unit04RoomSrc('Living Room (View 2)') ? [0, 263.51521572938285] : [];
-      const oldLivingRoomOffset = previousOffsets.some((value) => Math.abs(offset - value) < 1e-10);
+      const oldRoomOffset = previousOffsets.some((value) => Math.abs(offset - value) < 1e-10);
       // Earlier Jodi drafts exported zero for every unaligned room.
       const oldJodiOffset = unitId === 'j34' && saved.version < 4 && offset === 0;
-      return [[source, { left, top, offset: oldLivingRoomOffset || oldJodiOffset ? undefined : offset }]];
+      return [[source, { left, top, offset: oldRoomOffset || oldJodiOffset ? undefined : offset }]];
     }));
     const pointers = Object.fromEntries(Object.entries(saved?.pointers ?? {}).flatMap(([src, links]) => {
       if (!Array.isArray(links)) return [];
       const validLinks = links.filter((link) => link && Number.isFinite(link.yaw) && Number.isFinite(link.pitch))
         .map((link) => ({ ...link, to: currentSource(link.to) }));
+      if (unitId === 'u4') {
+        const source = currentSource(src);
+        const oldYaw = source === unit04RoomSrc('Kids Bedroom') ? -0.8811600077708592
+          : source === unit04RoomSrc('Living Room') ? 11.705120740270667 : null;
+        const passage = unit04RoomSrc('Living Passage');
+        const original = validLinks.find(link => link.to === passage && link.yaw === oldYaw);
+        if (original) Object.assign(original, defaultPointers[source].find(link => link.to === passage));
+      }
       // Correct the original passage destination in saved Jodi 03 & 04 drafts too.
       if (unitId === 'j34' && currentSource(src).endsWith('_Living%20Room_Passage.jpg')) {
         for (const link of validLinks) {
@@ -101,9 +111,10 @@ export default function UnitTour({ unitId = 'u4', plan, floor = 20, startOutside
   useEffect(() => { roomList.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }, [room]);
   const out = unitViewOf(floor);
   const outCone = useRef(null);
+  const unit = UNITS.find(item => item.id === unitId);
   function outRadar(heading, fov) {
     if (!outCone.current) return;
-    const bearing = UNIT_FACING[unitId] + heading + UNIT_VIEW_YAW[unitId];
+    const bearing = (unit?.planFacing ?? UNIT_FACING[unitId]) + heading + UNIT_VIEW_YAW[unitId];
     outCone.current.style.setProperty('--radar-bearing', bearing + 'deg');
     outCone.current.style.setProperty('--radar-fov', fov + 'deg');
   }
@@ -158,7 +169,7 @@ export default function UnitTour({ unitId = 'u4', plan, floor = 20, startOutside
         <aside className="unit-out-map" aria-label="Where you are looking">
           <div className="unit-out-key">
             <img src={plan} alt={label + ' plan'} />
-            <span className="unit-radar" style={{ left: '49%', top: '53%' }}><i ref={outCone} /></span>
+            <span className="unit-radar" style={unitId === 'u5' ? { left: '77%', top: '45%' } : { left: '49%', top: '53%' }}><i ref={outCone} /></span>
           </div>
           <p>{label}</p>
         </aside>

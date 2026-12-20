@@ -12,7 +12,7 @@ const AMENITY_IMAGES = {
   poolside: A('amenities/Swimming%20Pool%20Cam%2003_360.jpg'),
   gym: A('amenities/gym&Yoga_Cam_03.jpg'),
   gym2: A('amenities/gym&Yoga_Cam_02.jpg'),
-  lobby: A('amenities/lobby.jpg'),
+  lobby: A('lobby/lobby.jpg'),
   yoga: A('amenities/gym&Yoga_Cam_01.jpg'),
   amphitheatre: A('amenities/amphitheatreArea360.jpg'),
   kids: A('amenities/kidsPlayArea360.jpg'),

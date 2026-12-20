@@ -54,7 +54,7 @@ export const unit05Pointers = Object.fromEntries(unit05Rooms.map(({ id, src }) =
 const offsets = {
   living: 108,
   'living-alt': 338,
-  passage: 264.593307979977,
+  passage: 1.5,
   kitchen: 120.31921241897828,
   bedroom: 61.53166034790888,
   'main-bath': 297.7432464843058,

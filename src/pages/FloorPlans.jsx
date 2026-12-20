@@ -369,7 +369,7 @@ function FloorView({ floor }) {
         <aside className="fp-look" aria-label={selected.label + ' floor plan'}>
           <div className="fp-look-map">
             <img src={selected.plan} alt={selected.label + ' floor plan'} />
-            <span className="fp-look-radar" aria-hidden="true"><i ref={cone} /></span>
+            <span className="fp-look-radar" style={selected.lookOrigin} aria-hidden="true"><i ref={cone} /></span>
           </div>
           <button type="button" className="fp-card-btn solid" onClick={lookFrom}>Look at {selected.label.replace(/^Unit 0/, 'Apt ')}</button>
         </aside>
