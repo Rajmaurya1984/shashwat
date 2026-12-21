@@ -220,7 +220,7 @@ export const project = {
     items: [
       { id: 'pool', name: 'Infinity Swimming Pool', pano: AMENITY_IMAGES.pool, title: 'Your daily dive into calm.', text: 'Slip into the sparkling pool and let the day dissolve.' },
       { id: 'gym', name: 'Gym · View 1', menuName: 'Gym', pano: AMENITY_IMAGES.gym, title: 'Strength for the body.', text: 'Begin your day with a power workout, minutes from your door.' },
-      { id: 'gym-2', name: 'Gym · View 2', pano: AMENITY_IMAGES.gym2, parent: 'gym' },
+      { id: 'gym-2', name: 'Gym · View 2', pano: AMENITY_IMAGES.gym2, parent: 'gym', startYaw: -68 },
       { id: 'yoga', name: 'Yoga', parent: 'gym', pano: AMENITY_IMAGES.yoga, title: 'Stillness for the mind.', text: 'End it with a quiet flow.' },
       { id: 'pool-dusk', name: 'Pool Deck', pano: AMENITY_IMAGES.poolDeck },
       { id: 'poolside', name: 'Poolside', pano: AMENITY_IMAGES.poolside },

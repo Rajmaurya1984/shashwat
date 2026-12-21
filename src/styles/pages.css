@@ -306,26 +306,6 @@
 }
 
 /* ---------- full-screen views (amenity, apartment) ---------- */
-.pan-still {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-.pan-still img {
-  animation: kenburns 26s ease-in-out infinite alternate;
-}
-
-@keyframes kenburns {
-  from {
-    transform: scale(1.08) translateX(2%);
-  }
-
-  to {
-    transform: scale(1.16) translateX(-3%);
-  }
-}
-
 .view-shade {
   position: absolute;
   inset: 0;

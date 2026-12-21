@@ -43,8 +43,8 @@ function AmenityScene({ amenity }) {
     <div className="page" aria-label={amenity.name} style={{ background: '#12040a' }}>
       {amenity.pano
         ? <PanoViewer sceneMotion startFov={95} src={amenity.pano} fallback={amenity.image ?? amenity.pano} hotspots={hotspots}
-            autoRotate={0} />
-        : <div className="pan-still"><Img src={amenity.image} alt={amenity.name} /></div>}
+            startYaw={amenity.startYaw} autoRotate={0} />
+        : <Img src={amenity.image} alt={amenity.name} />}
       <div className="view-shade" />
       <div className="amenity-tour-menu">
         <Link className="amenity-tour-menu__back" to="/amenities">

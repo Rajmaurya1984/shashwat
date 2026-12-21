@@ -1,9 +1,13 @@
 export const amenityHotspots = {
   "gym": [
+    { "to": "pool", "yaw": -88, "pitch": -8 },
     { "to": "gym-2", "yaw": 14.530720332709642, "pitch": -9.209374032431695 },
     { "to": "yoga", "yaw": 58.65936790997167, "pitch": -2.197358631431358 }
   ],
-   "yoga": [
+  "gym-2": [
+    { "to": "gym", "yaw": -81, "pitch": -13 }
+  ],
+  "yoga": [
     {"to": "gym", "yaw": 29.237301904013716,"pitch": -2.0216375529127473}
   ],
   "pool": [
